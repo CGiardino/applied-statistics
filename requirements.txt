@@ -1,18 +1,18 @@
 # Jupyter runtime for executing the notebook.
-ipykernel
+ipykernel==7.4.0
 # Jupyter notebook interface.
-notebook
+notebook==7.6.3
 # Numerical arrays used by the analysis.
-numpy
+numpy==2.5.4
 # Data frames used to load and summarize the data.
-pandas
+pandas==3.0.6
 # Plotting used for the histograms and scatter plot.
-matplotlib
+matplotlib==3.11.2
 # Normal probability plots and the Shapiro-Wilk normality test.
-scipy
+scipy==1.18.1
 # Strip plots comparing species measurements.
-seaborn
+seaborn==0.13.2
 # Linear regression model and R-squared score.
-scikit-learn
+scikit-learn==1.9.1
 # Statistical summary of the regression fit.
-statsmodels
+statsmodels==0.15.0
