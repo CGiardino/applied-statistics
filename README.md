@@ -71,33 +71,10 @@ available in Colab.
    .venv\Scripts\activate
    ```
 
-   If PowerShell reports that *"running scripts is disabled on this
-   system"*, allow locally created scripts for your user account and try
-   again:
-
-   ```powershell
-   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-   ```
-
-   Alternatively, activate the environment from the Command Prompt (cmd)
-   instead:
-
-   ```bat
-   .venv\Scripts\activate.bat
-   ```
-
 4. Install the required dependencies:
 
    ```bash
    pip install -r requirements.txt
-   ```
-
-   On Windows, if an *"Application Control policy has blocked this file"*
-   error prevents `pip.exe` from running, invoke pip through Python
-   instead:
-
-   ```powershell
-   python -m pip install -r requirements.txt
    ```
 
 5. Start the Jupyter server:
@@ -106,16 +83,11 @@ available in Colab.
    jupyter notebook
    ```
 
-   On Windows, if an *"Application Control policy has blocked this file"*
-   error prevents `jupyter.exe` from running, launch it through Python
-   instead:
-
-   ```powershell
-   python -m notebook
-   ```
-
    Open [problems.ipynb](./problems.ipynb), choose **Kernel > Restart Kernel and Run All Cells**,
    and confirm that all cells execute without errors.
+
+If any of these steps fails on Windows, see
+[Troubleshooting on Windows](#troubleshooting-on-windows) below.
 
 ### Option 3: VS Code or PyCharm
 
@@ -126,6 +98,44 @@ available in Colab.
 2. Let the IDE create a virtual environment from `requirements.txt`, or
    create one as in Option 2 and select it as the interpreter/kernel.
 3. Open `problems.ipynb` and run all cells.
+
+### Troubleshooting on Windows
+
+**"Running scripts is disabled on this system" when activating the venv.**
+PowerShell's execution policy is blocking `Activate.ps1`. Allow locally
+created scripts for your user account and try again:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Alternatively, activate the environment from the Command Prompt (cmd)
+instead:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+**"An Application Control policy has blocked this file" when running
+pip or jupyter.** Windows is blocking the venv's wrapper executables.
+Invoke them through Python instead. For pip:
+
+```powershell
+python -m pip install -r requirements.txt 
+```
+
+For Jupyter:
+
+`powershell
+python -m notebook`
+
+**"DLL load failed" when importing scipy or statsmodels.** The App
+Control policy is also blocking the packages' compiled libraries, and
+there is no workaround within Python. On a personal Windows 11 machine
+you can disable Smart App Control under **Settings → Privacy & security →
+Windows Security → App & browser control → Smart App Control settings**
+and re-enable it afterwards. Otherwise, run the notebook in Google Colab
+([Option 1](#option-1-google-colab-no-installation)) instead.
 
 ## Dependencies
 
