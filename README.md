@@ -106,6 +106,14 @@ available in Colab.
    jupyter notebook
    ```
 
+   On Windows, if an *"Application Control policy has blocked this file"*
+   error prevents `jupyter.exe` from running, launch it through Python
+   instead:
+
+   ```powershell
+   python -m notebook
+   ```
+
    Open `problems.ipynb`, choose **Kernel > Restart Kernel and Run All Cells**,
    and confirm that all cells execute without errors.
 
