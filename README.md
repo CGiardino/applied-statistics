@@ -92,6 +92,14 @@ available in Colab.
    pip install -r requirements.txt
    ```
 
+   On Windows, if an *"Application Control policy has blocked this file"*
+   error prevents `pip.exe` from running, invoke pip through Python
+   instead:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
 5. Start the Jupyter server:
 
    ```bash
