@@ -71,6 +71,21 @@ available in Colab.
    .venv\Scripts\activate
    ```
 
+   If PowerShell reports that *"running scripts is disabled on this
+   system"*, allow locally created scripts for your user account and try
+   again:
+
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+
+   Alternatively, activate the environment from the Command Prompt (cmd)
+   instead:
+
+   ```bat
+   .venv\Scripts\activate.bat
+   ```
+
 4. Install the required dependencies:
 
    ```bash
