@@ -114,7 +114,7 @@ available in Colab.
    python -m notebook
    ```
 
-   Open `problems.ipynb`, choose **Kernel > Restart Kernel and Run All Cells**,
+   Open [problems.ipynb](./problems.ipynb), choose **Kernel > Restart Kernel and Run All Cells**,
    and confirm that all cells execute without errors.
 
 ### Option 3: VS Code or PyCharm
