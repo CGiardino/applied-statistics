@@ -35,7 +35,7 @@ explanations of the results.
 You can run `problems.ipynb` in three ways. 
 
 Note: the notebook was tested with
-Python 3.12.7.
+[Python 3.12.7](https://www.python.org/downloads/release/python-3127/).
 
 ### Option 1: Google Colab (no installation)
 
