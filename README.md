@@ -1,19 +1,14 @@
 # Applied Statistics: Iris Dataset Analysis
 
-This project investigates the [Iris dataset](https://en.wikipedia.org/wiki/Iris_flower_data_set),
-a classic dataset of 150 flowers with sepal and petal measurements for
-three Iris species (setosa, versicolor, and virginica). The analysis covers
-the distribution of petal measurements, the relationship between petal
-length and width, and hypothesis tests comparing the three species.
+This project uses the [Iris dataset](https://en.wikipedia.org/wiki/Iris_flower_data_set),
+which contains sepal and petal measurements for 150 flowers from three
+species: setosa, versicolor, and virginica. The notebook looks at petal
+length distributions, the relationship between petal length and width, and
+whether the species differ in their petal measurements.
 
-The analysis is presented as a [Jupyter notebook](https://docs.jupyter.org/en/latest/#what-is-a-notebook),
-an interactive document organised into cells of Python code and explanatory
-text: you can run the code cells one at a time, or all together, and see
-each result directly below the code that produced it. It is useful as a worked example of a complete statistical
-analysis in Python: it shows how to load and summarise a dataset, visualise
-distributions, fit and interpret a linear regression, and apply common
-hypothesis tests (normality tests, t-tests, and ANOVA) with clear
-explanations of the results.
+The analysis is in [problems.ipynb](./problems.ipynb). It includes plots,
+correlations, a linear regression, normality checks, t-tests, and ANOVA,
+with explanations of the results alongside the code.
 
 ## Repository Contents
 
@@ -27,12 +22,11 @@ explanations of the results.
 
 ## Quick Look
 
-- Click [problems.ipynb](./problems.ipynb) to view the analysis, plots,
-  regression, correlation, t-tests, and ANOVA.
+Click [problems.ipynb](./problems.ipynb) to view the analysis, plots, regression, correlation, t-tests, and ANOVA.
 
 ## Running the Notebook
 
-You can run `problems.ipynb` in three ways. 
+Choose whichever option suits your setup.
 
 Note: the notebook was tested with
 [Python 3.12.7](https://www.python.org/downloads/release/python-3127/).
@@ -84,7 +78,7 @@ available in Colab.
    ```
 
    Open [problems.ipynb](./problems.ipynb), choose **Kernel > Restart Kernel and Run All Cells**,
-   and confirm that all cells execute without errors.
+   and confirm that all cells run without errors.
 
 If any of these steps fails on Windows, see
 [Troubleshooting on Windows](#troubleshooting-on-windows) below.
@@ -126,8 +120,9 @@ python -m pip install -r requirements.txt
 
 For Jupyter:
 
-`powershell
-python -m notebook`
+```powershell
+python -m notebook
+```
 
 **"DLL load failed" when importing scipy or statsmodels.** The App
 Control policy is also blocking the packages' compiled libraries, and
@@ -142,61 +137,54 @@ and re-enable it afterwards. Otherwise, run the notebook in Google Colab
 The notebook uses the packages listed in
 [requirements.txt](./requirements.txt):
 
- - `pandas` for loading and describing the data
- - `matplotlib` for creating the histograms and scatter plot
- - `numpy` for numerical computing and the fitted normal/regression curves
- - `scipy` for normality tests, t-tests, and ANOVA
- - `seaborn` for strip plots comparing the species
- - `scikit-learn` for the linear regression model and R-squared score
- - `statsmodels` for the statistical summary of the regression fit
- - `notebook` and `ipykernel` for running the notebook
+- `pandas` loads and summarizes the data.
+- `matplotlib` and `seaborn` create the plots.
+- `numpy` handles numerical calculations and fitted curves.
+- `scipy` provides normality and variance tests, Welch t-tests, and ANOVA.
+- `scikit-learn` fits the linear regression model.
+- `statsmodels` provides the regression summary, Welch ANOVA, and Games-Howell comparisons.
+- `notebook` and `ipykernel` run the notebook.
 
 ## About the Notebook
 
 The notebook downloads the Iris dataset from the
-[Seaborn data repository](https://github.com/mwaskom/seaborn-data) and works
-through four problems:
+[Seaborn data repository](https://github.com/mwaskom/seaborn-data) and covers:
 
 1. Summarises petal lengths and assesses their normality, overall and by
    species.
 2. Relates petal length and width with Pearson correlation and linear
    regression, overall and by species.
 3. Compares each pair of species with t-tests on petal length and width.
-4. Compares all three species with one-way ANOVA and Tukey's HSD.
+4. Compares all three species with one-way ANOVA and Games-Howell.
 
-## Key Findings
+## Results at a Glance
 
-- Petal lengths are only approximately normal within each species, not
-  across the combined dataset.
-- Petal length and width are very strongly correlated.
-  Within species the correlation is weaker.
-- t-tests, ANOVA, and Tukey's HSD all agree: the three species differ
-  significantly in both petal length and petal width.
+- Petal lengths look roughly normal within each species, but not when the
+  species are combined. Petal widths depart from normality in two groups,
+  and the groups have unequal variances.
+- Petal length and width are strongly correlated overall; the relationship
+  is weaker within individual species.
+- The Welch t-tests and ANOVA find differences between species. Games-Howell
+  finds significant differences for every pair and is suited to the unequal
+  variances in these data.
 
 ## Notes and Limitations
 
 - The dataset is downloaded at runtime, so an internet connection is needed.
-- The sample is small (150 flowers) and observational, so results describe
-  associations should not be over-generalized.
-
-## Support
-
-If anything in the notebook is unclear, or something doesn't run as
-expected, I'd be happy to hear from you - just open an issue on the
-[GitHub issue tracker](https://github.com/CGiardino/applied-statistics/issues),
-and I'll get back to you.
+- The dataset has 150 flowers and is observational. The results describe
+  these data and should not be generalized too broadly.
 
 ## License
 
 This project is released under the [MIT License](./LICENSE).
 
-## Maintainer and Contributions
+## Maintainer and Support
 
-I'm [Carmine Giardino](https://github.com/CGiardino), and I created and
-maintain this repository as my submission for the Applied Statistics module
-at [Atlantic Technological University (ATU)](https://www.atu.ie/), Ireland.
-Since this is a graded piece of coursework I can't accept external
-contributions, but feedback and suggestions through the issue tracker are
-always welcome.
+My name is [Carmine Giardino](https://github.com/CGiardino), 
+and I created this repository as my submission 
+for the Applied Statistics module at [Atlantic Technological University (ATU)](https://www.atu.ie/), Ireland.
 
-Note: this README.md file was generated with the help of an AI assistant ([link](https://chatgpt.com/s/cx_6b185fb4800881918210f20411a497fe)).
+If anything in the notebook is unclear, or something doesn't run as expected, 
+please open an issue on the [GitHub issue tracker](https://github.com/CGiardino/applied-statistics/issues), and I will be happy to get back to you.
+
+Note: this README.md file was generated with the help of an AI assistant ([link](https://chatgpt.com/s/cx_6b27027b76a88191a6de9ee2d13f1fd0)).
